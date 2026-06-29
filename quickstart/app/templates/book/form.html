@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{% if obj %}Edit{% else %}New{% endif %} Book — sampleapp{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center mb-3 gap-2">
+  <a href="/books/" class="btn btn-outline-secondary btn-sm">&larr; Back</a>
+  <h2 class="mb-0">{% if obj %}Edit{% else %}New{% endif %} Book</h2>
+</div>
+<div class="card shadow-sm" style="max-width: 700px;">
+  <div class="card-body">
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label" for="title">title</label>
+        <input class="form-control" type="text" name="title" id="title" value="{{ obj.title if obj and obj.title else '' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="summary">summary</label>
+        <input class="form-control" type="text" name="summary" id="summary" value="{{ obj.summary if obj and obj.summary else '' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="extractFileName">extractFileName</label>
+        <input class="form-control" type="text" name="extractFileName" id="extractFileName" value="{{ obj.extractFileName if obj and obj.extractFileName else '' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="extractContentType">extractContentType</label>
+        <input class="form-control" type="text" name="extractContentType" id="extractContentType" value="{{ obj.extractContentType if obj and obj.extractContentType else '' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="extractSize">extractSize</label>
+        <input class="form-control" type="number" step="any" name="extractSize" id="extractSize" value="{{ obj.extractSize if obj and obj.extractSize is not none else '' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="publicationDate">publicationDate</label>
+        <input class="form-control" type="date" name="publicationDate" id="publicationDate" value="{{ obj.publicationDate if obj and obj.publicationDate else '' }}">
+      </div>
+      <div class="mb-3 form-check">
+        <input class="form-check-input" type="checkbox" name="bestSeller" id="bestSeller" {% if obj and obj.bestSeller %}checked{% endif %}>
+        <label class="form-check-label" for="bestSeller">bestSeller</label>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="price">price</label>
+        <input class="form-control" type="number" step="any" name="price" id="price" value="{{ obj.price if obj and obj.price is not none else '' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="authorId">Author ID (authorId)</label>
+        <input class="form-control" type="number" name="authorId" id="authorId" value="{{ obj.authorId if obj and obj.authorId is not none else '' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="coAuthorId">Author ID (coAuthorId)</label>
+        <input class="form-control" type="number" name="coAuthorId" id="coAuthorId" value="{{ obj.coAuthorId if obj and obj.coAuthorId is not none else '' }}">
+      </div>
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a href="/books/" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

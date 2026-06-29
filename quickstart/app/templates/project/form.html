@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{% if obj %}Edit{% else %}New{% endif %} Project — sampleapp{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center mb-3 gap-2">
+  <a href="/projects/" class="btn btn-outline-secondary btn-sm">&larr; Back</a>
+  <h2 class="mb-0">{% if obj %}Edit{% else %}New{% endif %} Project</h2>
+</div>
+<div class="card shadow-sm" style="max-width: 700px;">
+  <div class="card-body">
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label" for="name">name</label>
+        <input class="form-control" type="text" name="name" id="name" value="{{ obj.name if obj and obj.name else '' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="url">url</label>
+        <input class="form-control" type="text" name="url" id="url" value="{{ obj.url if obj and obj.url else '' }}">
+      </div>
+      <div class="mb-3 form-check">
+        <input class="form-check-input" type="checkbox" name="openSource" id="openSource" {% if obj and obj.openSource %}checked{% endif %}>
+        <label class="form-check-label" for="openSource">openSource</label>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="authorId">Author ID (authorId)</label>
+        <input class="form-control" type="number" name="authorId" id="authorId" value="{{ obj.authorId if obj and obj.authorId is not none else '' }}">
+      </div>
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a href="/projects/" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

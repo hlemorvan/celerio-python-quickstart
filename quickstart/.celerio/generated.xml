@@ -1,25 +1,5 @@
 <map>
   <entry>
-    <string>app/models/passport.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>models/entity.py.e.vm</template>
-      <size>771</size>
-      <path>app/models/passport.py</path>
-      <lastMod>1782749516877</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
-    <string>src/main/generated-python/repositories/useCase3.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>repositories/entity.py.e.vm</template>
-      <size>1496</size>
-      <path>src/main/generated-python/repositories/useCase3.py</path>
-      <lastMod>1782747329964</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
     <string>app/schemas/useCase3.py</string>
     <com.jaxio.celerio.output.FileMetaData>
       <pack>pack-python</pack>
@@ -27,6 +7,16 @@
       <size>707</size>
       <path>app/schemas/useCase3.py</path>
       <lastMod>1782747584640</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/templates/user/list.html</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>templates/entity/list.html.e.vm</template>
+      <size>2738</size>
+      <path>app/templates/user/list.html</path>
+      <lastMod>1782750399341</lastMod>
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
@@ -40,23 +30,13 @@
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
-    <string>src/main/generated-python/schemas/passport.py</string>
+    <string>app/templates/author/list.html</string>
     <com.jaxio.celerio.output.FileMetaData>
       <pack>pack-python</pack>
-      <template>schemas/entity.py.e.vm</template>
-      <size>772</size>
-      <path>src/main/generated-python/schemas/passport.py</path>
-      <lastMod>1782747329983</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
-    <string>src/main/generated-python/routers/role.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>routers/entity.py.e.vm</template>
-      <size>1885</size>
-      <path>src/main/generated-python/routers/role.py</path>
-      <lastMod>1782747329977</lastMod>
+      <template>templates/entity/list.html.e.vm</template>
+      <size>2661</size>
+      <path>app/templates/author/list.html</path>
+      <lastMod>1782750399344</lastMod>
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
@@ -67,26 +47,6 @@
       <size>1944</size>
       <path>app/routers/project.py</path>
       <lastMod>1782748309207</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
-    <string>src/main/generated-python/models/role.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>models/entity.py.e.vm</template>
-      <size>575</size>
-      <path>src/main/generated-python/models/role.py</path>
-      <lastMod>1782747329944</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
-    <string>app/repositories/role.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>repositories/entity.py.e.vm</template>
-      <size>1426</size>
-      <path>app/repositories/role.py</path>
-      <lastMod>1782747398679</lastMod>
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
@@ -110,6 +70,16 @@
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
+    <string>app/templates/passport/form.html</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>templates/entity/form.html.e.vm</template>
+      <size>1506</size>
+      <path>app/templates/passport/form.html</path>
+      <lastMod>1782750399327</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
     <string>app/repositories/useCase3.py</string>
     <com.jaxio.celerio.output.FileMetaData>
       <pack>pack-python</pack>
@@ -117,6 +87,16 @@
       <size>1496</size>
       <path>app/repositories/useCase3.py</path>
       <lastMod>1782747398677</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/templates/useCase2/list.html</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>templates/entity/list.html.e.vm</template>
+      <size>2458</size>
+      <path>app/templates/useCase2/list.html</path>
+      <lastMod>1782750399354</lastMod>
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
@@ -150,16 +130,6 @@
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
-    <string>app/models/author.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>models/entity.py.e.vm</template>
-      <size>1019</size>
-      <path>app/models/author.py</path>
-      <lastMod>1782749516881</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
     <string>app/schemas/passport.py</string>
     <com.jaxio.celerio.output.FileMetaData>
       <pack>pack-python</pack>
@@ -167,16 +137,6 @@
       <size>727</size>
       <path>app/schemas/passport.py</path>
       <lastMod>1782747584634</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
-    <string>app/models/useCase3.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>models/entity.py.e.vm</template>
-      <size>729</size>
-      <path>app/models/useCase3.py</path>
-      <lastMod>1782749516893</lastMod>
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
@@ -190,33 +150,13 @@
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
-    <string>src/main/generated-python/schemas/author.py</string>
+    <string>app/templates/project/form.html</string>
     <com.jaxio.celerio.output.FileMetaData>
       <pack>pack-python</pack>
-      <template>schemas/entity.py.e.vm</template>
-      <size>907</size>
-      <path>src/main/generated-python/schemas/author.py</path>
-      <lastMod>1782747329985</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
-    <string>app/routers/user.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>routers/entity.py.e.vm</template>
-      <size>1884</size>
-      <path>app/routers/user.py</path>
-      <lastMod>1782748309196</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
-    <string>app/routers/useCase1.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>routers/entity.py.e.vm</template>
-      <size>1964</size>
-      <path>app/routers/useCase1.py</path>
-      <lastMod>1782748309210</lastMod>
+      <template>templates/entity/form.html.e.vm</template>
+      <size>1644</size>
+      <path>app/templates/project/form.html</path>
+      <lastMod>1782750399332</lastMod>
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
@@ -230,46 +170,6 @@
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
-    <string>app/schemas/user.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>schemas/entity.py.e.vm</template>
-      <size>1110</size>
-      <path>app/schemas/user.py</path>
-      <lastMod>1782747584632</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
-    <string>src/main/generated-python/models/book.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>models/entity.py.e.vm</template>
-      <size>1284</size>
-      <path>src/main/generated-python/models/book.py</path>
-      <lastMod>1782747329932</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
-    <string>src/main/generated-python/schemas/book.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>schemas/entity.py.e.vm</template>
-      <size>1053</size>
-      <path>src/main/generated-python/schemas/book.py</path>
-      <lastMod>1782747329988</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
-    <string>app/repositories/useCase2.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>repositories/entity.py.e.vm</template>
-      <size>1540</size>
-      <path>app/repositories/useCase2.py</path>
-      <lastMod>1782747398684</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
     <string>src/main/generated-python/models/project.py</string>
     <com.jaxio.celerio.output.FileMetaData>
       <pack>pack-python</pack>
@@ -277,36 +177,6 @@
       <size>808</size>
       <path>src/main/generated-python/models/project.py</path>
       <lastMod>1782747329938</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
-    <string>app/database.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>database.py.p.vm</template>
-      <size>614</size>
-      <path>app/database.py</path>
-      <lastMod>1782747398562</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
-    <string>src/main/generated-python/__init__.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>package_init.py.p.vm</template>
-      <size>0</size>
-      <path>src/main/generated-python/__init__.py</path>
-      <lastMod>1782747111029</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
-    <string>src/main/generated-python/config.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>config.py.p.vm</template>
-      <size>318</size>
-      <path>src/main/generated-python/config.py</path>
-      <lastMod>1782747068339</lastMod>
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
@@ -320,6 +190,16 @@
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
+    <string>app/templates/useCase1/form.html</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>templates/entity/form.html.e.vm</template>
+      <size>908</size>
+      <path>app/templates/useCase1/form.html</path>
+      <lastMod>1782750399337</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
     <string>src/main/generated-python/database.py</string>
     <com.jaxio.celerio.output.FileMetaData>
       <pack>pack-python</pack>
@@ -327,46 +207,6 @@
       <size>614</size>
       <path>src/main/generated-python/database.py</path>
       <lastMod>1782747068340</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
-    <string>src/main/generated-python/routers/useCase3.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>routers/entity.py.e.vm</template>
-      <size>1965</size>
-      <path>src/main/generated-python/routers/useCase3.py</path>
-      <lastMod>1782747329976</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
-    <string>app/models/__init__.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>models_init.py.p.vm</template>
-      <size>375</size>
-      <path>app/models/__init__.py</path>
-      <lastMod>1782747398571</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
-    <string>src/main/generated-python/models/useCase2.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>models/entity.py.e.vm</template>
-      <size>644</size>
-      <path>src/main/generated-python/models/useCase2.py</path>
-      <lastMod>1782747329948</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
-    <string>src/main/generated-python/schemas/useCase3.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>schemas/entity.py.e.vm</template>
-      <size>722</size>
-      <path>src/main/generated-python/schemas/useCase3.py</path>
-      <lastMod>1782747329998</lastMod>
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
@@ -390,16 +230,6 @@
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
-    <string>app/schemas/author.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>schemas/entity.py.e.vm</template>
-      <size>858</size>
-      <path>app/schemas/author.py</path>
-      <lastMod>1782747584635</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
     <string>app/repositories/user.py</string>
     <com.jaxio.celerio.output.FileMetaData>
       <pack>pack-python</pack>
@@ -420,16 +250,6 @@
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
-    <string>src/main/generated-python/schemas/role.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>schemas/entity.py.e.vm</template>
-      <size>660</size>
-      <path>src/main/generated-python/schemas/role.py</path>
-      <lastMod>1782747330000</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
     <string>app/models/useCase2.py</string>
     <com.jaxio.celerio.output.FileMetaData>
       <pack>pack-python</pack>
@@ -440,43 +260,13 @@
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
-    <string>app/schemas/useCase1.py</string>
+    <string>app/templates/useCase1/list.html</string>
     <com.jaxio.celerio.output.FileMetaData>
       <pack>pack-python</pack>
-      <template>schemas/entity.py.e.vm</template>
-      <size>677</size>
-      <path>app/schemas/useCase1.py</path>
-      <lastMod>1782747584642</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
-    <string>src/main/generated-python/routers/project.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>routers/entity.py.e.vm</template>
-      <size>1945</size>
-      <path>src/main/generated-python/routers/project.py</path>
-      <lastMod>1782747329975</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
-    <string>app/schemas/project.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>schemas/entity.py.e.vm</template>
-      <size>736</size>
-      <path>app/schemas/project.py</path>
-      <lastMod>1782747584639</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
-    <string>app/routers/useCase2.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>routers/entity.py.e.vm</template>
-      <size>1964</size>
-      <path>app/routers/useCase2.py</path>
-      <lastMod>1782748309211</lastMod>
+      <template>templates/entity/list.html.e.vm</template>
+      <size>2545</size>
+      <path>app/templates/useCase1/list.html</path>
+      <lastMod>1782750399352</lastMod>
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
@@ -487,6 +277,16 @@
       <size>1580</size>
       <path>src/main/generated-python/repositories/book.py</path>
       <lastMod>1782747329961</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/templates/base.html</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>templates/base.html.p.vm</template>
+      <size>2385</size>
+      <path>app/templates/base.html</path>
+      <lastMod>1782750399234</lastMod>
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
@@ -510,33 +310,23 @@
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
-    <string>src/main/generated-python/models/author.py</string>
+    <string>app/web/useCase3_web.py</string>
     <com.jaxio.celerio.output.FileMetaData>
       <pack>pack-python</pack>
-      <template>models/entity.py.e.vm</template>
-      <size>1091</size>
-      <path>src/main/generated-python/models/author.py</path>
-      <lastMod>1782747329927</lastMod>
+      <template>web/entity_web.py.e.vm</template>
+      <size>2748</size>
+      <path>app/web/useCase3_web.py</path>
+      <lastMod>1782750399363</lastMod>
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
-    <string>src/main/generated-python/schemas/__init__.py</string>
+    <string>app/web/useCase2_web.py</string>
     <com.jaxio.celerio.output.FileMetaData>
       <pack>pack-python</pack>
-      <template>schemas_init.py.p.vm</template>
-      <size>669</size>
-      <path>src/main/generated-python/schemas/__init__.py</path>
-      <lastMod>1782747111052</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
-    <string>target/celerio-maven-plugin/collisions/app/security.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>security.py.p.vm</template>
-      <size>920</size>
-      <path>target/celerio-maven-plugin/collisions/app/security.py</path>
-      <lastMod>1782749516863</lastMod>
+      <template>web/entity_web.py.e.vm</template>
+      <size>2626</size>
+      <path>app/web/useCase2_web.py</path>
+      <lastMod>1782750399367</lastMod>
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
@@ -550,13 +340,13 @@
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
-    <string>app/routers/passport.py</string>
+    <string>app/templates/useCase3/list.html</string>
     <com.jaxio.celerio.output.FileMetaData>
       <pack>pack-python</pack>
-      <template>routers/entity.py.e.vm</template>
-      <size>1964</size>
-      <path>app/routers/passport.py</path>
-      <lastMod>1782748309198</lastMod>
+      <template>templates/entity/list.html.e.vm</template>
+      <size>2545</size>
+      <path>app/templates/useCase3/list.html</path>
+      <lastMod>1782750399349</lastMod>
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
@@ -580,16 +370,6 @@
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
-    <string>app/models/user.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>models/entity.py.e.vm</template>
-      <size>1415</size>
-      <path>app/models/user.py</path>
-      <lastMod>1782749516874</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
     <string>app/repositories/useCase1.py</string>
     <com.jaxio.celerio.output.FileMetaData>
       <pack>pack-python</pack>
@@ -597,16 +377,6 @@
       <size>1496</size>
       <path>app/repositories/useCase1.py</path>
       <lastMod>1782747398682</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
-    <string>src/main/generated-python/requirements.txt</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>requirements.txt.p.vm</template>
-      <size>587</size>
-      <path>src/main/generated-python/requirements.txt</path>
-      <lastMod>1782747111050</lastMod>
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
@@ -630,13 +400,13 @@
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
-    <string>app/models/project.py</string>
+    <string>app/templates/useCase2/form.html</string>
     <com.jaxio.celerio.output.FileMetaData>
       <pack>pack-python</pack>
-      <template>models/entity.py.e.vm</template>
-      <size>793</size>
-      <path>app/models/project.py</path>
-      <lastMod>1782749516890</lastMod>
+      <template>templates/entity/form.html.e.vm</template>
+      <size>908</size>
+      <path>app/templates/useCase2/form.html</path>
+      <lastMod>1782750399338</lastMod>
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
@@ -657,6 +427,16 @@
       <size>1885</size>
       <path>src/main/generated-python/routers/user.py</path>
       <lastMod>1782747329971</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/templates/user/form.html</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>templates/entity/form.html.e.vm</template>
+      <size>4076</size>
+      <path>app/templates/user/form.html</path>
+      <lastMod>1782750399326</lastMod>
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
@@ -700,16 +480,6 @@
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
-    <string>app/models/useCase1.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>models/entity.py.e.vm</template>
-      <size>593</size>
-      <path>app/models/useCase1.py</path>
-      <lastMod>1782749516898</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
     <string>app/requirements.txt</string>
     <com.jaxio.celerio.output.FileMetaData>
       <pack>pack-python</pack>
@@ -717,26 +487,6 @@
       <size>587</size>
       <path>app/requirements.txt</path>
       <lastMod>1782747398591</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
-    <string>app/routers/author.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>routers/entity.py.e.vm</template>
-      <size>1924</size>
-      <path>app/routers/author.py</path>
-      <lastMod>1782748309199</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
-    <string>app/routers/book.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>routers/entity.py.e.vm</template>
-      <size>1884</size>
-      <path>app/routers/book.py</path>
-      <lastMod>1782748309205</lastMod>
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
@@ -770,16 +520,6 @@
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
-    <string>app/routers/__init__.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>routers_init.py.p.vm</template>
-      <size>318</size>
-      <path>app/routers/__init__.py</path>
-      <lastMod>1782747398592</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
     <string>src/main/generated-python/routers/passport.py</string>
     <com.jaxio.celerio.output.FileMetaData>
       <pack>pack-python</pack>
@@ -810,33 +550,13 @@
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
-    <string>src/main/generated-python/repositories/role.py</string>
+    <string>app/web/user_web.py</string>
     <com.jaxio.celerio.output.FileMetaData>
       <pack>pack-python</pack>
-      <template>repositories/entity.py.e.vm</template>
-      <size>1426</size>
-      <path>src/main/generated-python/repositories/role.py</path>
-      <lastMod>1782747329966</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
-    <string>app/main.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>main.py.p.vm</template>
-      <size>1193</size>
-      <path>app/main.py</path>
-      <lastMod>1782747398569</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
-    <string>src/main/generated-python/schemas/user.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>schemas/entity.py.e.vm</template>
-      <size>1166</size>
-      <path>src/main/generated-python/schemas/user.py</path>
-      <lastMod>1782747329981</lastMod>
+      <template>web/entity_web.py.e.vm</template>
+      <size>3740</size>
+      <path>app/web/user_web.py</path>
+      <lastMod>1782750399355</lastMod>
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
@@ -857,16 +577,6 @@
       <size>920</size>
       <path>src/main/generated-python/security.py</path>
       <lastMod>1782747111052</lastMod>
-    </com.jaxio.celerio.output.FileMetaData>
-  </entry>
-  <entry>
-    <string>src/main/generated-python/routers/useCase1.py</string>
-    <com.jaxio.celerio.output.FileMetaData>
-      <pack>pack-python</pack>
-      <template>routers/entity.py.e.vm</template>
-      <size>1965</size>
-      <path>src/main/generated-python/routers/useCase1.py</path>
-      <lastMod>1782747329978</lastMod>
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
@@ -900,6 +610,586 @@
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>
+    <string>app/templates/role/list.html</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>templates/entity/list.html.e.vm</template>
+      <size>2428</size>
+      <path>app/templates/role/list.html</path>
+      <lastMod>1782750399351</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/models/passport.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>models/entity.py.e.vm</template>
+      <size>771</size>
+      <path>app/models/passport.py</path>
+      <lastMod>1782749516877</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>src/main/generated-python/repositories/useCase3.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>repositories/entity.py.e.vm</template>
+      <size>1496</size>
+      <path>src/main/generated-python/repositories/useCase3.py</path>
+      <lastMod>1782747329964</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>src/main/generated-python/schemas/passport.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>schemas/entity.py.e.vm</template>
+      <size>772</size>
+      <path>src/main/generated-python/schemas/passport.py</path>
+      <lastMod>1782747329983</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>src/main/generated-python/routers/role.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>routers/entity.py.e.vm</template>
+      <size>1885</size>
+      <path>src/main/generated-python/routers/role.py</path>
+      <lastMod>1782747329977</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>src/main/generated-python/models/role.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>models/entity.py.e.vm</template>
+      <size>575</size>
+      <path>src/main/generated-python/models/role.py</path>
+      <lastMod>1782747329944</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/repositories/role.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>repositories/entity.py.e.vm</template>
+      <size>1426</size>
+      <path>app/repositories/role.py</path>
+      <lastMod>1782747398679</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/models/author.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>models/entity.py.e.vm</template>
+      <size>1019</size>
+      <path>app/models/author.py</path>
+      <lastMod>1782749516881</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/models/useCase3.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>models/entity.py.e.vm</template>
+      <size>729</size>
+      <path>app/models/useCase3.py</path>
+      <lastMod>1782749516893</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>src/main/generated-python/schemas/author.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>schemas/entity.py.e.vm</template>
+      <size>907</size>
+      <path>src/main/generated-python/schemas/author.py</path>
+      <lastMod>1782747329985</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/routers/user.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>routers/entity.py.e.vm</template>
+      <size>1884</size>
+      <path>app/routers/user.py</path>
+      <lastMod>1782748309196</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/routers/useCase1.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>routers/entity.py.e.vm</template>
+      <size>1964</size>
+      <path>app/routers/useCase1.py</path>
+      <lastMod>1782748309210</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>target/celerio-maven-plugin/collisions/app/main.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>main.py.p.vm</template>
+      <size>1193</size>
+      <path>target/celerio-maven-plugin/collisions/app/main.py</path>
+      <lastMod>1782750407021</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/schemas/user.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>schemas/entity.py.e.vm</template>
+      <size>1110</size>
+      <path>app/schemas/user.py</path>
+      <lastMod>1782747584632</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>src/main/generated-python/models/book.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>models/entity.py.e.vm</template>
+      <size>1284</size>
+      <path>src/main/generated-python/models/book.py</path>
+      <lastMod>1782747329932</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>src/main/generated-python/schemas/book.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>schemas/entity.py.e.vm</template>
+      <size>1053</size>
+      <path>src/main/generated-python/schemas/book.py</path>
+      <lastMod>1782747329988</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/repositories/useCase2.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>repositories/entity.py.e.vm</template>
+      <size>1540</size>
+      <path>app/repositories/useCase2.py</path>
+      <lastMod>1782747398684</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/database.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>database.py.p.vm</template>
+      <size>614</size>
+      <path>app/database.py</path>
+      <lastMod>1782747398562</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>src/main/generated-python/__init__.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>package_init.py.p.vm</template>
+      <size>0</size>
+      <path>src/main/generated-python/__init__.py</path>
+      <lastMod>1782747111029</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>src/main/generated-python/config.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>config.py.p.vm</template>
+      <size>318</size>
+      <path>src/main/generated-python/config.py</path>
+      <lastMod>1782747068339</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>src/main/generated-python/routers/useCase3.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>routers/entity.py.e.vm</template>
+      <size>1965</size>
+      <path>src/main/generated-python/routers/useCase3.py</path>
+      <lastMod>1782747329976</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/models/__init__.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>models_init.py.p.vm</template>
+      <size>375</size>
+      <path>app/models/__init__.py</path>
+      <lastMod>1782747398571</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/templates/project/list.html</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>templates/entity/list.html.e.vm</template>
+      <size>2688</size>
+      <path>app/templates/project/list.html</path>
+      <lastMod>1782750399348</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>src/main/generated-python/models/useCase2.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>models/entity.py.e.vm</template>
+      <size>644</size>
+      <path>src/main/generated-python/models/useCase2.py</path>
+      <lastMod>1782747329948</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>src/main/generated-python/schemas/useCase3.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>schemas/entity.py.e.vm</template>
+      <size>722</size>
+      <path>src/main/generated-python/schemas/useCase3.py</path>
+      <lastMod>1782747329998</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/schemas/author.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>schemas/entity.py.e.vm</template>
+      <size>858</size>
+      <path>app/schemas/author.py</path>
+      <lastMod>1782747584635</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>src/main/generated-python/schemas/role.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>schemas/entity.py.e.vm</template>
+      <size>660</size>
+      <path>src/main/generated-python/schemas/role.py</path>
+      <lastMod>1782747330000</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/templates/book/list.html</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>templates/entity/list.html.e.vm</template>
+      <size>2673</size>
+      <path>app/templates/book/list.html</path>
+      <lastMod>1782750399346</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/templates/passport/list.html</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>templates/entity/list.html.e.vm</template>
+      <size>2561</size>
+      <path>app/templates/passport/list.html</path>
+      <lastMod>1782750399343</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/schemas/useCase1.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>schemas/entity.py.e.vm</template>
+      <size>677</size>
+      <path>app/schemas/useCase1.py</path>
+      <lastMod>1782747584642</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/web/role_web.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>web/entity_web.py.e.vm</template>
+      <size>2578</size>
+      <path>app/web/role_web.py</path>
+      <lastMod>1782750399364</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>src/main/generated-python/routers/project.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>routers/entity.py.e.vm</template>
+      <size>1945</size>
+      <path>src/main/generated-python/routers/project.py</path>
+      <lastMod>1782747329975</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/schemas/project.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>schemas/entity.py.e.vm</template>
+      <size>736</size>
+      <path>app/schemas/project.py</path>
+      <lastMod>1782747584639</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/routers/useCase2.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>routers/entity.py.e.vm</template>
+      <size>1964</size>
+      <path>app/routers/useCase2.py</path>
+      <lastMod>1782748309211</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/web/__init__.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>web_init.py.p.vm</template>
+      <size>0</size>
+      <path>app/web/__init__.py</path>
+      <lastMod>1782750399234</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/templates/book/form.html</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>templates/entity/form.html.e.vm</template>
+      <size>3346</size>
+      <path>app/templates/book/form.html</path>
+      <lastMod>1782750399331</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>src/main/generated-python/models/author.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>models/entity.py.e.vm</template>
+      <size>1091</size>
+      <path>src/main/generated-python/models/author.py</path>
+      <lastMod>1782747329927</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>src/main/generated-python/schemas/__init__.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>schemas_init.py.p.vm</template>
+      <size>669</size>
+      <path>src/main/generated-python/schemas/__init__.py</path>
+      <lastMod>1782747111052</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>target/celerio-maven-plugin/collisions/app/security.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>security.py.p.vm</template>
+      <size>920</size>
+      <path>target/celerio-maven-plugin/collisions/app/security.py</path>
+      <lastMod>1782750407049</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/routers/passport.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>routers/entity.py.e.vm</template>
+      <size>1964</size>
+      <path>app/routers/passport.py</path>
+      <lastMod>1782748309198</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/web/useCase1_web.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>web/entity_web.py.e.vm</template>
+      <size>2626</size>
+      <path>app/web/useCase1_web.py</path>
+      <lastMod>1782750399366</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/models/user.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>models/entity.py.e.vm</template>
+      <size>1415</size>
+      <path>app/models/user.py</path>
+      <lastMod>1782749516874</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>src/main/generated-python/requirements.txt</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>requirements.txt.p.vm</template>
+      <size>587</size>
+      <path>src/main/generated-python/requirements.txt</path>
+      <lastMod>1782747111050</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/web/passport_web.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>web/entity_web.py.e.vm</template>
+      <size>2916</size>
+      <path>app/web/passport_web.py</path>
+      <lastMod>1782750399357</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/models/project.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>models/entity.py.e.vm</template>
+      <size>793</size>
+      <path>app/models/project.py</path>
+      <lastMod>1782749516890</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/templates/author/form.html</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>templates/entity/form.html.e.vm</template>
+      <size>2478</size>
+      <path>app/templates/author/form.html</path>
+      <lastMod>1782750399329</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/models/useCase1.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>models/entity.py.e.vm</template>
+      <size>593</size>
+      <path>app/models/useCase1.py</path>
+      <lastMod>1782749516898</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/routers/author.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>routers/entity.py.e.vm</template>
+      <size>1924</size>
+      <path>app/routers/author.py</path>
+      <lastMod>1782748309199</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/routers/book.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>routers/entity.py.e.vm</template>
+      <size>1884</size>
+      <path>app/routers/book.py</path>
+      <lastMod>1782748309205</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/web/project_web.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>web/entity_web.py.e.vm</template>
+      <size>2921</size>
+      <path>app/web/project_web.py</path>
+      <lastMod>1782750399361</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/routers/__init__.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>routers_init.py.p.vm</template>
+      <size>318</size>
+      <path>app/routers/__init__.py</path>
+      <lastMod>1782747398592</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/templates/role/form.html</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>templates/entity/form.html.e.vm</template>
+      <size>910</size>
+      <path>app/templates/role/form.html</path>
+      <lastMod>1782750399335</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/web/author_web.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>web/entity_web.py.e.vm</template>
+      <size>3214</size>
+      <path>app/web/author_web.py</path>
+      <lastMod>1782750399358</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>src/main/generated-python/repositories/role.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>repositories/entity.py.e.vm</template>
+      <size>1426</size>
+      <path>src/main/generated-python/repositories/role.py</path>
+      <lastMod>1782747329966</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/main.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>main.py.p.vm</template>
+      <size>1193</size>
+      <path>app/main.py</path>
+      <lastMod>1782747398569</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>src/main/generated-python/schemas/user.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>schemas/entity.py.e.vm</template>
+      <size>1166</size>
+      <path>src/main/generated-python/schemas/user.py</path>
+      <lastMod>1782747329981</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>src/main/generated-python/routers/useCase1.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>routers/entity.py.e.vm</template>
+      <size>1965</size>
+      <path>src/main/generated-python/routers/useCase1.py</path>
+      <lastMod>1782747329978</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/templates/useCase3/form.html</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>templates/entity/form.html.e.vm</template>
+      <size>1148</size>
+      <path>app/templates/useCase3/form.html</path>
+      <lastMod>1782750399334</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
     <string>app/security.py</string>
     <com.jaxio.celerio.output.FileMetaData>
       <pack>pack-python</pack>
@@ -917,6 +1207,16 @@
       <size>1496</size>
       <path>src/main/generated-python/repositories/useCase1.py</path>
       <lastMod>1782747329967</lastMod>
+    </com.jaxio.celerio.output.FileMetaData>
+  </entry>
+  <entry>
+    <string>app/web/book_web.py</string>
+    <com.jaxio.celerio.output.FileMetaData>
+      <pack>pack-python</pack>
+      <template>web/entity_web.py.e.vm</template>
+      <size>3698</size>
+      <path>app/web/book_web.py</path>
+      <lastMod>1782750399360</lastMod>
     </com.jaxio.celerio.output.FileMetaData>
   </entry>
   <entry>

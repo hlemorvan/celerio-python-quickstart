@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}{% if obj %}Edit{% else %}New{% endif %} User — sampleapp{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center mb-3 gap-2">
+  <a href="/users/" class="btn btn-outline-secondary btn-sm">&larr; Back</a>
+  <h2 class="mb-0">{% if obj %}Edit{% else %}New{% endif %} User</h2>
+</div>
+<div class="card shadow-sm" style="max-width: 700px;">
+  <div class="card-body">
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label" for="login">login</label>
+        <input class="form-control" type="text" name="login" id="login" value="{{ obj.login if obj and obj.login else '' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="password">password</label>
+        <input class="form-control" type="text" name="password" id="password" value="{{ obj.password if obj and obj.password else '' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="email">email</label>
+        <input class="form-control" type="text" name="email" id="email" value="{{ obj.email if obj and obj.email else '' }}">
+      </div>
+      <div class="mb-3 form-check">
+        <input class="form-check-input" type="checkbox" name="isEnabled" id="isEnabled" {% if obj and obj.isEnabled %}checked{% endif %}>
+        <label class="form-check-label" for="isEnabled">isEnabled</label>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="civility">civility</label>
+        <input class="form-control" type="text" name="civility" id="civility" value="{{ obj.civility if obj and obj.civility else '' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="countryCode">countryCode</label>
+        <input class="form-control" type="text" name="countryCode" id="countryCode" value="{{ obj.countryCode if obj and obj.countryCode else '' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="firstName">firstName</label>
+        <input class="form-control" type="text" name="firstName" id="firstName" value="{{ obj.firstName if obj and obj.firstName else '' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="lastName">lastName</label>
+        <input class="form-control" type="text" name="lastName" id="lastName" value="{{ obj.lastName if obj and obj.lastName else '' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="creationDate">creationDate</label>
+        <input class="form-control" type="datetime-local" name="creationDate" id="creationDate" value="{{ obj.creationDate if obj and obj.creationDate else '' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="creationAuthor">creationAuthor</label>
+        <input class="form-control" type="text" name="creationAuthor" id="creationAuthor" value="{{ obj.creationAuthor if obj and obj.creationAuthor else '' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="lastModificationDate">lastModificationDate</label>
+        <input class="form-control" type="datetime-local" name="lastModificationDate" id="lastModificationDate" value="{{ obj.lastModificationDate if obj and obj.lastModificationDate else '' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="lastModificationAuthor">lastModificationAuthor</label>
+        <input class="form-control" type="text" name="lastModificationAuthor" id="lastModificationAuthor" value="{{ obj.lastModificationAuthor if obj and obj.lastModificationAuthor else '' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="version">version</label>
+        <input class="form-control" type="number" step="any" name="version" id="version" value="{{ obj.version if obj and obj.version is not none else '' }}">
+      </div>
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a href="/users/" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

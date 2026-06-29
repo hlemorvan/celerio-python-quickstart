@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Project — sampleapp{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">Project</h2>
+  <a href="/projects/new" class="btn btn-primary">+ New</a>
+</div>
+{% if search_query is defined %}
+<form class="d-flex mb-3" method="get" action="/projects/">
+  <input class="form-control me-2" type="search" name="q" value="{{ search_query or '' }}" placeholder="Search...">
+  <button class="btn btn-outline-secondary" type="submit">Search</button>
+  {% if search_query %}<a class="btn btn-outline-danger ms-1" href="/projects/">&#x2715;</a>{% endif %}
+</form>
+{% endif %}
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0">
+      <thead class="table-dark">
+        <tr>
+          <th class="ps-3">id</th>
+          <th>name</th>
+          <th>url</th>
+          <th>openSource</th>
+          <th class="table-actions pe-3">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td class="ps-3">{{ item.id }}</td>
+          <td>{{ item.name or '' }}</td>
+          <td>{{ item.url or '' }}</td>
+          <td>{% if item.openSource %}<span class="badge bg-success">Yes</span>{% else %}<span class="badge bg-secondary">No</span>{% endif %}</td>
+          <td class="pe-3">
+            <a href="/projects/{{ item.id }}/edit" class="btn btn-sm btn-outline-secondary">Edit</a>
+            <form method="post" action="/projects/{{ item.id }}/delete" class="d-inline" onsubmit="return confirm('Delete this Project?')">
+              <button class="btn btn-sm btn-outline-danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="20" class="text-center text-muted py-4">No Project found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="d-flex justify-content-between align-items-center mt-3">
+  <small class="text-muted">{{ total }} result(s)</small>
+  <nav>
+    <ul class="pagination pagination-sm mb-0">
+      {% if page > 0 %}
+      <li class="page-item"><a class="page-link" href="?page={{ page - 1 }}&size={{ size }}{% if search_query %}&q={{ search_query }}{% endif %}">&laquo; Prev</a></li>
+      {% endif %}
+      <li class="page-item disabled"><span class="page-link">{{ page + 1 }} / {{ total_pages }}</span></li>
+      {% if page + 1 < total_pages %}
+      <li class="page-item"><a class="page-link" href="?page={{ page + 1 }}&size={{ size }}{% if search_query %}&q={{ search_query }}{% endif %}">Next &raquo;</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+</div>
+{% endblock %}

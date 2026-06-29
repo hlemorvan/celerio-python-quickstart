@@ -1,0 +1,57 @@
+$output.file("app/templates/${entity.model.var}/form.html")##
+{% extends "base.html" %}
+{% block title %}{% if obj %}Edit{% else %}New{% endif %} ${entity.model.type} — sampleapp{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center mb-3 gap-2">
+  <a href="/${entity.model.vars}/" class="btn btn-outline-secondary btn-sm">&larr; Back</a>
+  <h2 class="mb-0">{% if obj %}Edit{% else %}New{% endif %} ${entity.model.type}</h2>
+</div>
+<div class="card shadow-sm" style="max-width: 700px;">
+  <div class="card-body">
+    <form method="post">
+#foreach($attr in $entity.nonCpkAttributes.list)
+#if(!$attr.isInFk() && !$attr.isSimplePk() && !$attr.isBlob())
+#if($attr.isBoolean())
+      <div class="mb-3 form-check">
+        <input class="form-check-input" type="checkbox" name="${attr.var}" id="${attr.var}" {% if obj and obj.${attr.var} %}checked{% endif %}>
+        <label class="form-check-label" for="${attr.var}">${attr.var}</label>
+      </div>
+#elseif($attr.isLocalDate())
+      <div class="mb-3">
+        <label class="form-label" for="${attr.var}">${attr.var}</label>
+        <input class="form-control" type="date" name="${attr.var}" id="${attr.var}" value="{{ obj.${attr.var} if obj and obj.${attr.var} else '' }}">
+      </div>
+#elseif($attr.isInstant() || $attr.isLocalDateTime())
+      <div class="mb-3">
+        <label class="form-label" for="${attr.var}">${attr.var}</label>
+        <input class="form-control" type="datetime-local" name="${attr.var}" id="${attr.var}" value="{{ obj.${attr.var} if obj and obj.${attr.var} else '' }}">
+      </div>
+#elseif($attr.isNumeric())
+      <div class="mb-3">
+        <label class="form-label" for="${attr.var}">${attr.var}</label>
+        <input class="form-control" type="number" step="any" name="${attr.var}" id="${attr.var}" value="{{ obj.${attr.var} if obj and obj.${attr.var} is not none else '' }}">
+      </div>
+#else
+      <div class="mb-3">
+        <label class="form-label" for="${attr.var}">${attr.var}</label>
+        <input class="form-control" type="text" name="${attr.var}" id="${attr.var}" value="{{ obj.${attr.var} if obj and obj.${attr.var} else '' }}">
+      </div>
+#end
+#end
+#end
+#foreach($rel in $entity.xToOne.list)
+#if(!$rel.fromAttribute.isSimplePk())
+      <div class="mb-3">
+        <label class="form-label" for="${rel.fromAttribute.var}">${rel.toEntity.model.type} ID (${rel.fromAttribute.var})</label>
+        <input class="form-control" type="number" name="${rel.fromAttribute.var}" id="${rel.fromAttribute.var}" value="{{ obj.${rel.fromAttribute.var} if obj and obj.${rel.fromAttribute.var} is not none else '' }}">
+      </div>
+#end
+#end
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a href="/${entity.model.vars}/" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

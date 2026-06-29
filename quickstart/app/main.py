@@ -15,11 +15,16 @@ from .routers import useCase2 as useCase2_router
 from .routers import useCase3 as useCase3_router
 from .routers import user as user_router
 
+from .web import author_web, book_web, passport_web, project_web, role_web
+from .web import useCase1_web, useCase2_web, useCase3_web, user_web
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     from init_data import load
     load()
     yield
+
 
 app = FastAPI(
     lifespan=lifespan,
@@ -32,22 +37,24 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:4200", "http://localhost:3000"],
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-@app.get("/", include_in_schema=False)
-def root():
-    return RedirectResponse(url="/docs")
+# Web UI routes (HTML)
+app.include_router(author_web.router)
+app.include_router(book_web.router)
+app.include_router(passport_web.router)
+app.include_router(project_web.router)
+app.include_router(role_web.router)
+app.include_router(useCase1_web.router)
+app.include_router(useCase2_web.router)
+app.include_router(useCase3_web.router)
+app.include_router(user_web.router)
 
-
-@app.get("/api/me", tags=["Security"])
-def me(current_user: User = Depends(get_current_user)):
-    return {"login": current_user.login, "email": current_user.email, "isEnabled": current_user.isEnabled}
-
-
+# REST API routes (JSON)
 app.include_router(author_router.router)
 app.include_router(book_router.router)
 app.include_router(passport_router.router)
@@ -57,3 +64,13 @@ app.include_router(useCase1_router.router)
 app.include_router(useCase2_router.router)
 app.include_router(useCase3_router.router)
 app.include_router(user_router.router)
+
+
+@app.get("/", include_in_schema=False)
+def root():
+    return RedirectResponse(url="/authors/")
+
+
+@app.get("/api/me", tags=["Security"])
+def me(current_user: User = Depends(get_current_user)):
+    return {"login": current_user.login, "email": current_user.email, "isEnabled": current_user.isEnabled}

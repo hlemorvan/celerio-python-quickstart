@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}UseCase3 — sampleapp{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">UseCase3</h2>
+  <a href="/useCase3s/new" class="btn btn-primary">+ New</a>
+</div>
+{% if search_query is defined %}
+<form class="d-flex mb-3" method="get" action="/useCase3s/">
+  <input class="form-control me-2" type="search" name="q" value="{{ search_query or '' }}" placeholder="Search...">
+  <button class="btn btn-outline-secondary" type="submit">Search</button>
+  {% if search_query %}<a class="btn btn-outline-danger ms-1" href="/useCase3s/">&#x2715;</a>{% endif %}
+</form>
+{% endif %}
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0">
+      <thead class="table-dark">
+        <tr>
+          <th class="ps-3">id1</th>
+          <th class="ps-3">id2</th>
+          <th>dummy</th>
+          <th class="table-actions pe-3">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td class="ps-3">{{ item.id1 }}</td>
+          <td class="ps-3">{{ item.id2 }}</td>
+          <td>{{ item.dummy or '' }}</td>
+          <td class="pe-3">
+            <a href="/useCase3s/{{ item.id1 }}/edit" class="btn btn-sm btn-outline-secondary">Edit</a>
+            <form method="post" action="/useCase3s/{{ item.id1 }}/delete" class="d-inline" onsubmit="return confirm('Delete this UseCase3?')">
+              <button class="btn btn-sm btn-outline-danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="20" class="text-center text-muted py-4">No UseCase3 found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="d-flex justify-content-between align-items-center mt-3">
+  <small class="text-muted">{{ total }} result(s)</small>
+  <nav>
+    <ul class="pagination pagination-sm mb-0">
+      {% if page > 0 %}
+      <li class="page-item"><a class="page-link" href="?page={{ page - 1 }}&size={{ size }}{% if search_query %}&q={{ search_query }}{% endif %}">&laquo; Prev</a></li>
+      {% endif %}
+      <li class="page-item disabled"><span class="page-link">{{ page + 1 }} / {{ total_pages }}</span></li>
+      {% if page + 1 < total_pages %}
+      <li class="page-item"><a class="page-link" href="?page={{ page + 1 }}&size={{ size }}{% if search_query %}&q={{ search_query }}{% endif %}">Next &raquo;</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+</div>
+{% endblock %}

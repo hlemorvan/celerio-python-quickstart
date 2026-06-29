@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{% if obj %}Edit{% else %}New{% endif %} Passport — sampleapp{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center mb-3 gap-2">
+  <a href="/passports/" class="btn btn-outline-secondary btn-sm">&larr; Back</a>
+  <h2 class="mb-0">{% if obj %}Edit{% else %}New{% endif %} Passport</h2>
+</div>
+<div class="card shadow-sm" style="max-width: 700px;">
+  <div class="card-body">
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label" for="passportNumber">passportNumber</label>
+        <input class="form-control" type="text" name="passportNumber" id="passportNumber" value="{{ obj.passportNumber if obj and obj.passportNumber else '' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="expirationDate">expirationDate</label>
+        <input class="form-control" type="date" name="expirationDate" id="expirationDate" value="{{ obj.expirationDate if obj and obj.expirationDate else '' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="holderId">User ID (holderId)</label>
+        <input class="form-control" type="number" name="holderId" id="holderId" value="{{ obj.holderId if obj and obj.holderId is not none else '' }}">
+      </div>
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a href="/passports/" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
