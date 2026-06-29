@@ -23,6 +23,28 @@ def get_page(
     return items, total
 
 
+def search(
+    db: Session,
+    page: int = 0,
+    size: int = 20,
+#foreach($attr in $entity.nonCpkAttributes.list)
+#if(!$attr.isInFk() && !$attr.isSimplePk() && !$attr.isBlob() && $attr.isString() && !$attr.isEnum())
+    ${attr.var}: Optional[str] = None,
+#end
+#end
+) -> Tuple[List[${entity.model.type}], int]:
+    q = db.query(${entity.model.type})
+#foreach($attr in $entity.nonCpkAttributes.list)
+#if(!$attr.isInFk() && !$attr.isSimplePk() && !$attr.isBlob() && $attr.isString() && !$attr.isEnum())
+    if ${attr.var}:
+        q = q.filter(${entity.model.type}.${attr.var}.ilike(f"%{${attr.var}}%"))
+#end
+#end
+    total = q.count()
+    items = q.offset(page * size).limit(size).all()
+    return items, total
+
+
 def complete(db: Session, query: str, max_results: int = 10) -> List[${entity.model.type}]:
     q = db.query(${entity.model.type})
 #set($stringCols = [])

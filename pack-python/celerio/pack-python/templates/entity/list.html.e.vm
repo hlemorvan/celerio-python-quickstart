@@ -2,78 +2,150 @@ $output.file("app/templates/${entity.model.var}/list.html")##
 {% extends "base.html" %}
 {% block title %}${entity.model.type} — sampleapp{% endblock %}
 {% block content %}
+
 <div class="d-flex justify-content-between align-items-center mb-3">
-  <h2 class="mb-0">${entity.model.type}</h2>
-  <a href="/${entity.model.vars}/new" class="btn btn-primary">+ New</a>
+  <h4 class="mb-0 fw-semibold">
+    <i class="bi bi-table me-2 text-primary"></i>${entity.model.type}
+  </h4>
+  <a href="/${entity.model.vars}/new" class="btn btn-primary btn-sm">
+    <i class="bi bi-plus-circle me-1"></i>New ${entity.model.type}
+  </a>
 </div>
-{% if search_query is defined %}
-<form class="d-flex mb-3" method="get" action="/${entity.model.vars}/">
-  <input class="form-control me-2" type="search" name="q" value="{{ search_query or '' }}" placeholder="Search...">
-  <button class="btn btn-outline-secondary" type="submit">Search</button>
-  {% if search_query %}<a class="btn btn-outline-danger ms-1" href="/${entity.model.vars}/">&#x2715;</a>{% endif %}
-</form>
-{% endif %}
-<div class="card shadow-sm">
-  <div class="card-body p-0">
-    <table class="table table-hover mb-0">
-      <thead class="table-dark">
-        <tr>
-#foreach($pk in $entity.primaryKey.attributes)
-          <th class="ps-3">${pk.var}</th>
-#end
-#set($count = 0)
+
+<!-- Search form -->
+<div class="card mb-3 search-card">
+  <div class="card-header bg-light d-flex justify-content-between align-items-center py-2"
+       data-bs-toggle="collapse" data-bs-target="#searchForm" style="cursor:pointer">
+    <span class="text-secondary fw-semibold" style="font-size:.82rem">
+      <i class="bi bi-funnel me-1"></i>SEARCH CRITERIA
+    </span>
+    <i class="bi bi-chevron-down text-muted small"></i>
+  </div>
+  <div class="collapse show" id="searchForm">
+    <form method="get" action="/${entity.model.vars}/" class="card-body py-3">
+      <div class="row g-2">
 #foreach($attr in $entity.nonCpkAttributes.list)
-#if(!$attr.isInFk() && !$attr.isSimplePk() && !$attr.isBlob() && $count < 4)
-          <th>${attr.var}</th>
-#set($count = $count + 1)
+#if(!$attr.isInFk() && !$attr.isSimplePk() && !$attr.isBlob() && $attr.isString() && !$attr.isEnum())
+        <div class="col-sm-6 col-md-4 col-lg-3">
+          <label class="form-label small mb-1 text-muted">${attr.var}</label>
+          <input class="form-control form-control-sm" type="text" name="${attr.var}" value="{{ search.get('${attr.var}', '') }}">
+        </div>
 #end
 #end
-          <th class="table-actions pe-3">Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for item in items %}
-        <tr>
-#foreach($pk in $entity.primaryKey.attributes)
-          <td class="ps-3">{{ item.${pk.var} }}</td>
-#end
-#set($count = 0)
-#foreach($attr in $entity.nonCpkAttributes.list)
-#if(!$attr.isInFk() && !$attr.isSimplePk() && !$attr.isBlob() && $count < 4)
-#if($attr.isBoolean())
-          <td>{% if item.${attr.var} %}<span class="badge bg-success">Yes</span>{% else %}<span class="badge bg-secondary">No</span>{% endif %}</td>
-#else
-          <td>{{ item.${attr.var} or '' }}</td>
-#end
-#set($count = $count + 1)
-#end
-#end
-          <td class="pe-3">
-            <a href="/${entity.model.vars}/{{ item.${entity.primaryKey.attributes.get(0).var} }}/edit" class="btn btn-sm btn-outline-secondary">Edit</a>
-            <form method="post" action="/${entity.model.vars}/{{ item.${entity.primaryKey.attributes.get(0).var} }}/delete" class="d-inline" onsubmit="return confirm('Delete this ${entity.model.type}?')">
-              <button class="btn btn-sm btn-outline-danger">Delete</button>
-            </form>
-          </td>
-        </tr>
-        {% else %}
-        <tr><td colspan="20" class="text-center text-muted py-4">No ${entity.model.type} found.</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
+      </div>
+      <div class="mt-3 d-flex gap-2">
+        <button class="btn btn-primary btn-sm">
+          <i class="bi bi-search me-1"></i>Search
+        </button>
+        <a href="/${entity.model.vars}/" class="btn btn-outline-secondary btn-sm">
+          <i class="bi bi-x-circle me-1"></i>Reset
+        </a>
+      </div>
+    </form>
   </div>
 </div>
-<div class="d-flex justify-content-between align-items-center mt-3">
-  <small class="text-muted">{{ total }} result(s)</small>
-  <nav>
-    <ul class="pagination pagination-sm mb-0">
-      {% if page > 0 %}
-      <li class="page-item"><a class="page-link" href="?page={{ page - 1 }}&size={{ size }}{% if search_query %}&q={{ search_query }}{% endif %}">&laquo; Prev</a></li>
-      {% endif %}
-      <li class="page-item disabled"><span class="page-link">{{ page + 1 }} / {{ total_pages }}</span></li>
-      {% if page + 1 < total_pages %}
-      <li class="page-item"><a class="page-link" href="?page={{ page + 1 }}&size={{ size }}{% if search_query %}&q={{ search_query }}{% endif %}">Next &raquo;</a></li>
-      {% endif %}
-    </ul>
-  </nav>
+
+<!-- Results table -->
+<div class="card">
+  <div class="card-header bg-white d-flex justify-content-between align-items-center py-2">
+    <span class="text-secondary fw-semibold" style="font-size:.82rem">
+      <i class="bi bi-list-ul me-1"></i>RESULTS
+    </span>
+    <span class="badge bg-secondary">{{ total }} record(s)</span>
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+#foreach($pk in $entity.primaryKey.attributes)
+            <th class="ps-3">${pk.var}</th>
+#end
+#foreach($attr in $entity.nonCpkAttributes.list)
+#if(!$attr.isInFk() && !$attr.isSimplePk() && !$attr.isBlob())
+            <th>${attr.var}</th>
+#end
+#end
+            <th class="text-center pe-3" style="width:90px">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+          <tr>
+#foreach($pk in $entity.primaryKey.attributes)
+            <td class="ps-3 text-muted small">{{ item.${pk.var} }}</td>
+#end
+#foreach($attr in $entity.nonCpkAttributes.list)
+#if(!$attr.isInFk() && !$attr.isSimplePk() && !$attr.isBlob())
+#if($attr.isBoolean())
+            <td>
+              {% if item.${attr.var} %}
+              <span class="badge badge-bool-yes"><i class="bi bi-check-lg"></i></span>
+              {% else %}
+              <span class="badge badge-bool-no"><i class="bi bi-dash"></i></span>
+              {% endif %}
+            </td>
+#else
+            <td>{{ item.${attr.var} or '' }}</td>
+#end
+#end
+#end
+            <td class="text-center pe-3">
+              <a href="/${entity.model.vars}/{{ item.${entity.primaryKey.attributes.get(0).var} }}/edit"
+                 class="btn btn-icon btn-sm btn-outline-secondary me-1"
+                 title="Edit">
+                <i class="bi bi-pencil-square"></i>
+              </a>
+              <button class="btn btn-icon btn-sm btn-outline-danger"
+                      data-bs-toggle="modal" data-bs-target="#deleteModal"
+                      data-url="/${entity.model.vars}/{{ item.${entity.primaryKey.attributes.get(0).var} }}/delete"
+                      title="Delete">
+                <i class="bi bi-trash3"></i>
+              </button>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="30" class="text-center text-muted py-5">
+              <i class="bi bi-inbox display-6 d-block mb-2"></i>
+              No ${entity.model.type} found.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% if total_pages > 1 %}
+  <div class="card-footer bg-white d-flex justify-content-between align-items-center py-2">
+    <span class="text-muted small">Page {{ page + 1 }} of {{ total_pages }}</span>
+    <nav>
+      <ul class="pagination pagination-sm mb-0">
+        {% if page > 0 %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page - 1 }}&size={{ size }}{% for k,v in search.items() %}{% if v %}&{{ k }}={{ v }}{% endif %}{% endfor %}">
+            <i class="bi bi-chevron-left"></i>
+          </a>
+        </li>
+        {% endif %}
+        {% for p in range([0, page-2]|max, [total_pages, page+3]|min) %}
+        <li class="page-item {% if p == page %}active{% endif %}">
+          <a class="page-link" href="?page={{ p }}&size={{ size }}{% for k,v in search.items() %}{% if v %}&{{ k }}={{ v }}{% endif %}{% endfor %}">
+            {{ p + 1 }}
+          </a>
+        </li>
+        {% endfor %}
+        {% if page + 1 < total_pages %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page + 1 }}&size={{ size }}{% for k,v in search.items() %}{% if v %}&{{ k }}={{ v }}{% endif %}{% endfor %}">
+            <i class="bi bi-chevron-right"></i>
+          </a>
+        </li>
+        {% endif %}
+      </ul>
+    </nav>
+  </div>
+  {% endif %}
 </div>
+
 {% endblock %}

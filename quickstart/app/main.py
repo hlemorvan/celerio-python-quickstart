@@ -66,9 +66,17 @@ app.include_router(useCase3_router.router)
 app.include_router(user_router.router)
 
 
-@app.get("/", include_in_schema=False)
-def root():
-    return RedirectResponse(url="/authors/")
+from pathlib import Path
+from fastapi.templating import Jinja2Templates
+from fastapi import Request
+from fastapi.responses import HTMLResponse
+
+_home_tpl = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
+
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+def home(request: Request):
+    return _home_tpl.TemplateResponse("home.html", {"request": request})
 
 
 @app.get("/api/me", tags=["Security"])

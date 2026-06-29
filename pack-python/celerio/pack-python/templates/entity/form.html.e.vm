@@ -2,56 +2,95 @@ $output.file("app/templates/${entity.model.var}/form.html")##
 {% extends "base.html" %}
 {% block title %}{% if obj %}Edit{% else %}New{% endif %} ${entity.model.type} — sampleapp{% endblock %}
 {% block content %}
-<div class="d-flex align-items-center mb-3 gap-2">
-  <a href="/${entity.model.vars}/" class="btn btn-outline-secondary btn-sm">&larr; Back</a>
-  <h2 class="mb-0">{% if obj %}Edit{% else %}New{% endif %} ${entity.model.type}</h2>
+
+<div class="d-flex align-items-center gap-2 mb-3">
+  <a href="/${entity.model.vars}/" class="btn btn-outline-secondary btn-sm">
+    <i class="bi bi-arrow-left me-1"></i>Back
+  </a>
+  <h4 class="mb-0 fw-semibold">
+    <i class="bi bi-{% if obj %}pencil-square{% else %}plus-circle{% endif %} me-2 text-primary"></i>
+    {% if obj %}Edit{% else %}New{% endif %} ${entity.model.type}
+    {% if obj %}<span class="text-muted fw-normal fs-6 ms-1">#{{ obj.${entity.primaryKey.attributes.get(0).var} }}</span>{% endif %}
+  </h4>
 </div>
-<div class="card shadow-sm" style="max-width: 700px;">
-  <div class="card-body">
-    <form method="post">
+
+<div class="row">
+  <div class="col-xl-8 col-lg-10">
+    <div class="card">
+      <div class="card-header bg-white py-2">
+        <span class="text-secondary fw-semibold" style="font-size:.82rem">
+          <i class="bi bi-card-list me-1"></i>${entity.model.type.toUpperCase()} DETAILS
+        </span>
+      </div>
+      <div class="card-body">
+        <form method="post">
+          <div class="row g-3">
 #foreach($attr in $entity.nonCpkAttributes.list)
 #if(!$attr.isInFk() && !$attr.isSimplePk() && !$attr.isBlob())
 #if($attr.isBoolean())
-      <div class="mb-3 form-check">
-        <input class="form-check-input" type="checkbox" name="${attr.var}" id="${attr.var}" {% if obj and obj.${attr.var} %}checked{% endif %}>
-        <label class="form-check-label" for="${attr.var}">${attr.var}</label>
-      </div>
+            <div class="col-sm-6">
+              <div class="form-check form-switch mt-2">
+                <input class="form-check-input" type="checkbox" role="switch"
+                       name="${attr.var}" id="${attr.var}"
+                       {% if obj and obj.${attr.var} %}checked{% endif %}>
+                <label class="form-check-label" for="${attr.var}">${attr.var}</label>
+              </div>
+            </div>
 #elseif($attr.isLocalDate())
-      <div class="mb-3">
-        <label class="form-label" for="${attr.var}">${attr.var}</label>
-        <input class="form-control" type="date" name="${attr.var}" id="${attr.var}" value="{{ obj.${attr.var} if obj and obj.${attr.var} else '' }}">
-      </div>
+            <div class="col-sm-6">
+              <label class="form-label small fw-semibold text-secondary" for="${attr.var}">${attr.var}</label>
+              <input class="form-control form-control-sm" type="date" name="${attr.var}" id="${attr.var}"
+                     value="{{ obj.${attr.var} if obj and obj.${attr.var} else '' }}">
+            </div>
 #elseif($attr.isInstant() || $attr.isLocalDateTime())
-      <div class="mb-3">
-        <label class="form-label" for="${attr.var}">${attr.var}</label>
-        <input class="form-control" type="datetime-local" name="${attr.var}" id="${attr.var}" value="{{ obj.${attr.var} if obj and obj.${attr.var} else '' }}">
-      </div>
+            <div class="col-sm-6">
+              <label class="form-label small fw-semibold text-secondary" for="${attr.var}">${attr.var}</label>
+              <input class="form-control form-control-sm" type="datetime-local" name="${attr.var}" id="${attr.var}"
+                     value="{{ obj.${attr.var} if obj and obj.${attr.var} else '' }}">
+            </div>
 #elseif($attr.isNumeric())
-      <div class="mb-3">
-        <label class="form-label" for="${attr.var}">${attr.var}</label>
-        <input class="form-control" type="number" step="any" name="${attr.var}" id="${attr.var}" value="{{ obj.${attr.var} if obj and obj.${attr.var} is not none else '' }}">
-      </div>
+            <div class="col-sm-6">
+              <label class="form-label small fw-semibold text-secondary" for="${attr.var}">${attr.var}</label>
+              <input class="form-control form-control-sm" type="number" step="any" name="${attr.var}" id="${attr.var}"
+                     value="{{ obj.${attr.var} if obj and obj.${attr.var} is not none else '' }}">
+            </div>
 #else
-      <div class="mb-3">
-        <label class="form-label" for="${attr.var}">${attr.var}</label>
-        <input class="form-control" type="text" name="${attr.var}" id="${attr.var}" value="{{ obj.${attr.var} if obj and obj.${attr.var} else '' }}">
-      </div>
+            <div class="col-sm-6">
+              <label class="form-label small fw-semibold text-secondary" for="${attr.var}">${attr.var}</label>
+              <input class="form-control form-control-sm" type="text" name="${attr.var}" id="${attr.var}"
+                     value="{{ obj.${attr.var} if obj and obj.${attr.var} else '' }}">
+            </div>
 #end
 #end
 #end
 #foreach($rel in $entity.xToOne.list)
 #if(!$rel.fromAttribute.isSimplePk())
-      <div class="mb-3">
-        <label class="form-label" for="${rel.fromAttribute.var}">${rel.toEntity.model.type} ID (${rel.fromAttribute.var})</label>
-        <input class="form-control" type="number" name="${rel.fromAttribute.var}" id="${rel.fromAttribute.var}" value="{{ obj.${rel.fromAttribute.var} if obj and obj.${rel.fromAttribute.var} is not none else '' }}">
-      </div>
+            <div class="col-sm-6">
+              <label class="form-label small fw-semibold text-secondary" for="${rel.fromAttribute.var}">
+                ${rel.toEntity.model.type}
+                <span class="text-muted fw-normal">(${rel.fromAttribute.var})</span>
+              </label>
+              <input class="form-control form-control-sm" type="number" name="${rel.fromAttribute.var}" id="${rel.fromAttribute.var}"
+                     placeholder="Enter ID..."
+                     value="{{ obj.${rel.fromAttribute.var} if obj and obj.${rel.fromAttribute.var} is not none else '' }}">
+            </div>
 #end
 #end
-      <div class="d-flex gap-2">
-        <button type="submit" class="btn btn-primary">Save</button>
-        <a href="/${entity.model.vars}/" class="btn btn-secondary">Cancel</a>
+          </div>
+
+          <hr class="my-3">
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary btn-sm">
+              <i class="bi bi-floppy me-1"></i>Save
+            </button>
+            <a href="/${entity.model.vars}/" class="btn btn-outline-secondary btn-sm">
+              <i class="bi bi-x-circle me-1"></i>Cancel
+            </a>
+          </div>
+        </form>
       </div>
-    </form>
+    </div>
   </div>
 </div>
+
 {% endblock %}

@@ -22,6 +22,20 @@ def get_page(
     return items, total
 
 
+def search(
+    db: Session,
+    page: int = 0,
+    size: int = 20,
+    passportNumber: Optional[str] = None,
+) -> Tuple[List[Passport], int]:
+    q = db.query(Passport)
+    if passportNumber:
+        q = q.filter(Passport.passportNumber.ilike(f"%{passportNumber}%"))
+    total = q.count()
+    items = q.offset(page * size).limit(size).all()
+    return items, total
+
+
 def complete(db: Session, query: str, max_results: int = 10) -> List[Passport]:
     q = db.query(Passport)
     if query:

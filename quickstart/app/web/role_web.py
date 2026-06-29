@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import Optional
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
@@ -13,18 +14,25 @@ _tpl = Jinja2Templates(directory=str(Path(__file__).parent.parent / "templates")
 
 
 @router.get("/", response_class=HTMLResponse)
-def list_view(request: Request, page: int = 0, size: int = 20, q: str = "", db: Session = Depends(get_db)):
-    if q:
-        items = repo.complete(db, q, max_results=size)
-        total = len(items)
-        total_pages = 1
-    else:
-        items, total = repo.get_page(db, request=PageRequest(page=page, size=size))
-        total_pages = max(1, (total + size - 1) // size)
+def list_view(
+    request: Request,
+    page: int = 0,
+    size: int = 20,
+    roleName: Optional[str] = None,
+    db: Session = Depends(get_db),
+):
+    items, total = repo.search(
+        db, page=page, size=size,
+        roleName=roleName,
+    )
+    total_pages = max(1, (total + size - 1) // size)
+    search = {
+        "roleName": roleName or "",
+    }
     return _tpl.TemplateResponse("role/list.html", {
         "request": request, "items": items, "total": total,
         "page": page, "size": size, "total_pages": total_pages,
-        "search_query": q,
+        "search": search,
     })
 
 

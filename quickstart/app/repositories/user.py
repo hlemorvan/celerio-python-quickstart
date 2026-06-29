@@ -22,6 +22,38 @@ def get_page(
     return items, total
 
 
+def search(
+    db: Session,
+    page: int = 0,
+    size: int = 20,
+    login: Optional[str] = None,
+    password: Optional[str] = None,
+    email: Optional[str] = None,
+    firstName: Optional[str] = None,
+    lastName: Optional[str] = None,
+    creationAuthor: Optional[str] = None,
+    lastModificationAuthor: Optional[str] = None,
+) -> Tuple[List[User], int]:
+    q = db.query(User)
+    if login:
+        q = q.filter(User.login.ilike(f"%{login}%"))
+    if password:
+        q = q.filter(User.password.ilike(f"%{password}%"))
+    if email:
+        q = q.filter(User.email.ilike(f"%{email}%"))
+    if firstName:
+        q = q.filter(User.firstName.ilike(f"%{firstName}%"))
+    if lastName:
+        q = q.filter(User.lastName.ilike(f"%{lastName}%"))
+    if creationAuthor:
+        q = q.filter(User.creationAuthor.ilike(f"%{creationAuthor}%"))
+    if lastModificationAuthor:
+        q = q.filter(User.lastModificationAuthor.ilike(f"%{lastModificationAuthor}%"))
+    total = q.count()
+    items = q.offset(page * size).limit(size).all()
+    return items, total
+
+
 def complete(db: Session, query: str, max_results: int = 10) -> List[User]:
     q = db.query(User)
     if query:

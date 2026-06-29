@@ -58,10 +58,9 @@ def auth_header(login: str, password: str) -> dict:
 # ── Root & Docs ──────────────────────────────────────────────────────────────
 
 class TestDocs:
-    def test_root_redirects_to_ui(self, client):
-        r = client.get("/", follow_redirects=False)
-        assert r.status_code in (301, 302, 307, 308)
-        assert r.headers["location"] in ("/authors/", "/docs")
+    def test_root_returns_home(self, client):
+        r = client.get("/", follow_redirects=True)
+        assert r.status_code == 200
 
     def test_swagger_ui_available(self, client):
         r = client.get("/docs")

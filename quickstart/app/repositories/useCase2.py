@@ -22,6 +22,20 @@ def get_page(
     return items, total
 
 
+def search(
+    db: Session,
+    page: int = 0,
+    size: int = 20,
+    dummy: Optional[str] = None,
+) -> Tuple[List[UseCase2], int]:
+    q = db.query(UseCase2)
+    if dummy:
+        q = q.filter(UseCase2.dummy.ilike(f"%{dummy}%"))
+    total = q.count()
+    items = q.offset(page * size).limit(size).all()
+    return items, total
+
+
 def complete(db: Session, query: str, max_results: int = 10) -> List[UseCase2]:
     q = db.query(UseCase2)
     if query:

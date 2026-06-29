@@ -22,6 +22,23 @@ def get_page(
     return items, total
 
 
+def search(
+    db: Session,
+    page: int = 0,
+    size: int = 20,
+    name: Optional[str] = None,
+    url: Optional[str] = None,
+) -> Tuple[List[Project], int]:
+    q = db.query(Project)
+    if name:
+        q = q.filter(Project.name.ilike(f"%{name}%"))
+    if url:
+        q = q.filter(Project.url.ilike(f"%{url}%"))
+    total = q.count()
+    items = q.offset(page * size).limit(size).all()
+    return items, total
+
+
 def complete(db: Session, query: str, max_results: int = 10) -> List[Project]:
     q = db.query(Project)
     if query:

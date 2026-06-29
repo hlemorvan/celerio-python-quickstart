@@ -22,6 +22,29 @@ def get_page(
     return items, total
 
 
+def search(
+    db: Session,
+    page: int = 0,
+    size: int = 20,
+    title: Optional[str] = None,
+    summary: Optional[str] = None,
+    extractFileName: Optional[str] = None,
+    extractContentType: Optional[str] = None,
+) -> Tuple[List[Book], int]:
+    q = db.query(Book)
+    if title:
+        q = q.filter(Book.title.ilike(f"%{title}%"))
+    if summary:
+        q = q.filter(Book.summary.ilike(f"%{summary}%"))
+    if extractFileName:
+        q = q.filter(Book.extractFileName.ilike(f"%{extractFileName}%"))
+    if extractContentType:
+        q = q.filter(Book.extractContentType.ilike(f"%{extractContentType}%"))
+    total = q.count()
+    items = q.offset(page * size).limit(size).all()
+    return items, total
+
+
 def complete(db: Session, query: str, max_results: int = 10) -> List[Book]:
     q = db.query(Book)
     if query:

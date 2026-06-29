@@ -1,30 +1,63 @@
 {% extends "base.html" %}
 {% block title %}{% if obj %}Edit{% else %}New{% endif %} Passport — sampleapp{% endblock %}
 {% block content %}
-<div class="d-flex align-items-center mb-3 gap-2">
-  <a href="/passports/" class="btn btn-outline-secondary btn-sm">&larr; Back</a>
-  <h2 class="mb-0">{% if obj %}Edit{% else %}New{% endif %} Passport</h2>
+
+<div class="d-flex align-items-center gap-2 mb-3">
+  <a href="/passports/" class="btn btn-outline-secondary btn-sm">
+    <i class="bi bi-arrow-left me-1"></i>Back
+  </a>
+  <h4 class="mb-0 fw-semibold">
+    <i class="bi bi-{% if obj %}pencil-square{% else %}plus-circle{% endif %} me-2 text-primary"></i>
+    {% if obj %}Edit{% else %}New{% endif %} Passport
+    {% if obj %}<span class="text-muted fw-normal fs-6 ms-1">#{{ obj.id }}</span>{% endif %}
+  </h4>
 </div>
-<div class="card shadow-sm" style="max-width: 700px;">
-  <div class="card-body">
-    <form method="post">
-      <div class="mb-3">
-        <label class="form-label" for="passportNumber">passportNumber</label>
-        <input class="form-control" type="text" name="passportNumber" id="passportNumber" value="{{ obj.passportNumber if obj and obj.passportNumber else '' }}">
+
+<div class="row">
+  <div class="col-xl-8 col-lg-10">
+    <div class="card">
+      <div class="card-header bg-white py-2">
+        <span class="text-secondary fw-semibold" style="font-size:.82rem">
+          <i class="bi bi-card-list me-1"></i>PASSPORT DETAILS
+        </span>
       </div>
-      <div class="mb-3">
-        <label class="form-label" for="expirationDate">expirationDate</label>
-        <input class="form-control" type="date" name="expirationDate" id="expirationDate" value="{{ obj.expirationDate if obj and obj.expirationDate else '' }}">
+      <div class="card-body">
+        <form method="post">
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label class="form-label small fw-semibold text-secondary" for="passportNumber">passportNumber</label>
+              <input class="form-control form-control-sm" type="text" name="passportNumber" id="passportNumber"
+                     value="{{ obj.passportNumber if obj and obj.passportNumber else '' }}">
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label small fw-semibold text-secondary" for="expirationDate">expirationDate</label>
+              <input class="form-control form-control-sm" type="date" name="expirationDate" id="expirationDate"
+                     value="{{ obj.expirationDate if obj and obj.expirationDate else '' }}">
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label small fw-semibold text-secondary" for="holderId">
+                User
+                <span class="text-muted fw-normal">(holderId)</span>
+              </label>
+              <input class="form-control form-control-sm" type="number" name="holderId" id="holderId"
+                     placeholder="Enter ID..."
+                     value="{{ obj.holderId if obj and obj.holderId is not none else '' }}">
+            </div>
+          </div>
+
+          <hr class="my-3">
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary btn-sm">
+              <i class="bi bi-floppy me-1"></i>Save
+            </button>
+            <a href="/passports/" class="btn btn-outline-secondary btn-sm">
+              <i class="bi bi-x-circle me-1"></i>Cancel
+            </a>
+          </div>
+        </form>
       </div>
-      <div class="mb-3">
-        <label class="form-label" for="holderId">User ID (holderId)</label>
-        <input class="form-control" type="number" name="holderId" id="holderId" value="{{ obj.holderId if obj and obj.holderId is not none else '' }}">
-      </div>
-      <div class="d-flex gap-2">
-        <button type="submit" class="btn btn-primary">Save</button>
-        <a href="/passports/" class="btn btn-secondary">Cancel</a>
-      </div>
-    </form>
+    </div>
   </div>
 </div>
+
 {% endblock %}

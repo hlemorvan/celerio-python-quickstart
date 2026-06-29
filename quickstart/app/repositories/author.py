@@ -22,6 +22,26 @@ def get_page(
     return items, total
 
 
+def search(
+    db: Session,
+    page: int = 0,
+    size: int = 20,
+    lastName: Optional[str] = None,
+    firstName: Optional[str] = None,
+    email: Optional[str] = None,
+) -> Tuple[List[Author], int]:
+    q = db.query(Author)
+    if lastName:
+        q = q.filter(Author.lastName.ilike(f"%{lastName}%"))
+    if firstName:
+        q = q.filter(Author.firstName.ilike(f"%{firstName}%"))
+    if email:
+        q = q.filter(Author.email.ilike(f"%{email}%"))
+    total = q.count()
+    items = q.offset(page * size).limit(size).all()
+    return items, total
+
+
 def complete(db: Session, query: str, max_results: int = 10) -> List[Author]:
     q = db.query(Author)
     if query:
