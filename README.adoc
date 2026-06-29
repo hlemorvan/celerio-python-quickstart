@@ -4,11 +4,30 @@
 :icons: font
 :source-highlighter: rouge
 
+image:https://img.shields.io/badge/License-Apache%202.0-blue.svg[link="LICENSE"]
+image:https://img.shields.io/badge/Python-3.10%2B-blue[Python 3.10+]
+image:https://img.shields.io/badge/FastAPI-0.115%2B-009688[FastAPI]
+image:https://img.shields.io/badge/SQLAlchemy-2.0%2B-red[SQLAlchemy]
+
 NOTE: This project is a Python companion to https://github.com/hlemorvan/celerio-angular-quickstart[celerio-angular-quickstart].
 It uses the same https://github.com/hlemorvan/celerio[Celerio] code generator (Java/Maven engine) but generates a
 *Python* back-end instead of a Java one. The template pack `pack-python` produces a
 https://fastapi.tiangolo.com/[FastAPI] + https://docs.sqlalchemy.org/[SQLAlchemy] + https://docs.pydantic.dev/[Pydantic]
 CRUD application from a relational schema.
+
+== Screenshots
+
+.Home page — entity cards and technology stack
+image::docs/screenshots/home.png[Home page,100%]
+
+.Author list — multi-field search, pagination and inline actions
+image::docs/screenshots/authors-list.png[Author list,100%]
+
+.Author form — create / edit
+image::docs/screenshots/author-form.png[Author form,80%]
+
+.Swagger UI — auto-generated interactive API documentation
+image::docs/screenshots/swagger.png[Swagger UI,100%]
 
 == Stack
 
@@ -151,3 +170,10 @@ Project-level `.p.vm` templates generate `main.py`, `database.py`, `config.py`, 
 
 * https://github.com/hlemorvan/celerio[hlemorvan/celerio] — fork of the Celerio code generator (Spring Boot 4 / Java 25)
 * https://github.com/hlemorvan/celerio-angular-quickstart[hlemorvan/celerio-angular-quickstart] — Angular 18 + Spring Boot 4 quickstart
+
+== License
+
+This project is licensed under the Apache License, Version 2.0.
+See the link:LICENSE[LICENSE] file for details.
+
+Copyright 2026 Hervé LE MORVAN
