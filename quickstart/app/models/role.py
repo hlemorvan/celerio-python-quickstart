@@ -13,8 +13,8 @@ from ..database import Base
 class Role(Base):
     __tablename__ = "role"
 
-    id = Column(Integer, primary_key=True)
-    roleName = Column(String, nullable=True)
+    id = Column("id", Integer, primary_key=True)
+    roleName = Column("role_name", String, nullable=True)
 
     def __repr__(self) -> str:
         return f"<Role id={self.id!r}>"

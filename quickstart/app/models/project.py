@@ -13,11 +13,11 @@ from ..database import Base
 class Project(Base):
     __tablename__ = "project"
 
-    id = Column(Integer, primary_key=True)
-    name = Column(String, nullable=True)
-    url = Column(String, nullable=True)
-    openSource = Column(Boolean, nullable=True)
-    authorId = Column(Integer, ForeignKey("author.id"), nullable=True)
+    id = Column("id", Integer, primary_key=True)
+    name = Column("name", String, nullable=True)
+    url = Column("url", String, nullable=True)
+    openSource = Column("open_source", Boolean, nullable=True)
+    authorId = Column("author_id", Integer, ForeignKey("author.id"), nullable=True)
     authorId_rel = relationship("Author", foreign_keys=[authorId])
 
     def __repr__(self) -> str:

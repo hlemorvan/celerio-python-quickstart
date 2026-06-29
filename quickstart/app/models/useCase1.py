@@ -11,11 +11,11 @@ from ..database import Base
 
 
 class UseCase1(Base):
-    __tablename__ = "useCase1"
+    __tablename__ = "use_case_1"
 
-    id1 = Column(DateTime, primary_key=True)
-    id2 = Column(String, primary_key=True)
-    dummy = Column(String, nullable=True)
+    id1 = Column("id1", DateTime, primary_key=True)
+    id2 = Column("id2", String, primary_key=True)
+    dummy = Column("dummy", String, nullable=True)
 
     def __repr__(self) -> str:
         return f"<UseCase1 id={self.id1!r}>"

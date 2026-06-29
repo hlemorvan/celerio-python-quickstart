@@ -23,6 +23,6 @@ def get_current_user(
             detail="Invalid credentials",
             headers={"WWW-Authenticate": "Basic"},
         )
-    if not user.is_enabled:
+    if not user.isEnabled:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="User disabled")
     return user

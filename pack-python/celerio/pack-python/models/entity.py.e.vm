@@ -15,19 +15,19 @@ from ..database import Base
 
 
 class ${entity.model.type}(Base):
-    __tablename__ = "$entity.model.var"
+    __tablename__ = "$entity.tableName.toLowerCase()"
 
 #foreach($pk in $entity.primaryKey.attributes)
-    $pk.var = Column(#sa_type($pk), primary_key=True)
+    $pk.var = Column("$pk.columnName.toLowerCase()", #sa_type($pk), primary_key=True)
 #end
 #foreach($attr in $entity.nonCpkAttributes.list)
 #if(!$attr.isInFk() && !$attr.isSimplePk())
-    $attr.var = Column(#sa_type($attr), nullable=True)
+    $attr.var = Column("$attr.columnName.toLowerCase()", #sa_type($attr), nullable=True)
 #end
 #end
 #foreach($rel in $entity.xToOne.list)
 #if(!$rel.fromAttribute.isSimplePk())
-    ${rel.fromAttribute.var} = Column(Integer, ForeignKey("${rel.toEntity.model.var}.${rel.toAttribute.var}"), nullable=True)
+    ${rel.fromAttribute.var} = Column("$rel.fromAttribute.columnName.toLowerCase()", Integer, ForeignKey("${rel.toEntity.tableName.toLowerCase()}.${rel.toAttribute.columnName.toLowerCase()}"), nullable=True)
     ${rel.fromAttribute.var}_rel = relationship("${rel.toEntity.model.type}", foreign_keys=[${rel.fromAttribute.var}])
 #else
     ${rel.to.var} = relationship("${rel.toEntity.model.type}", foreign_keys="[${rel.toEntity.model.type}.${rel.toAttribute.var}]", uselist=False, overlaps="${rel.toAttribute.var}_rel")
