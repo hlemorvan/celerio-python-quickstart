@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<celerioPack xmlns="http://www.jaxio.com/schema/celerio">
+    <packName value="pack-python"/>
+    <packDescription value="Generate a FastAPI + SQLAlchemy + Pydantic CRUD application"/>
+    <packDescription2 value=""/>
+    <packCommand value="mvn -Pdb,metadata,gen generate-sources; cd src/main/generated-python; pip install -r requirements.txt; uvicorn main:app --reload"/>
+    <packCommandHelp value="For more info visit https://github.com/hlemorvan/celerio-python-quickstart"/>
+    <projectLink value="https://github.com/hlemorvan/celerio-python-quickstart"/>
+    <celerioTemplateContext>
+        <properties>
+            <property name="python_version" value="3.12"/>
+        </properties>
+        <entityContextProperties>
+            <entityContextProperty property="router" subPackage="routers" suffix="Router"/>
+            <entityContextProperty property="repository" subPackage="repositories" suffix="Repository"/>
+            <entityContextProperty property="schema" subPackage="schemas" suffix="Schema"/>
+        </entityContextProperties>
+    </celerioTemplateContext>
+</celerioPack>

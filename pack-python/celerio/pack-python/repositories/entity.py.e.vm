@@ -1,0 +1,70 @@
+$output.file("app/repositories/${entity.model.var}.py")##
+from typing import Optional, List, Tuple
+from sqlalchemy.orm import Session
+from sqlalchemy import or_
+
+from ..models.${entity.model.var} import ${entity.model.type}
+from ..schemas.${entity.model.var} import ${entity.model.type}Create, ${entity.model.type}Update, PageRequest
+
+
+def get(db: Session, id: int) -> Optional[${entity.model.type}]:
+    return db.query(${entity.model.type}).filter(
+        ${entity.model.type}.${entity.primaryKey.attributes.get(0).var} == id
+    ).first()
+
+
+def get_page(
+    db: Session,
+    request: PageRequest = PageRequest(),
+) -> Tuple[List[${entity.model.type}], int]:
+    q = db.query(${entity.model.type})
+    total = q.count()
+    items = q.offset(request.page * request.size).limit(request.size).all()
+    return items, total
+
+
+def complete(db: Session, query: str, max_results: int = 10) -> List[${entity.model.type}]:
+    q = db.query(${entity.model.type})
+#set($stringCols = [])
+#foreach($attr in $entity.nonCpkAttributes.list)
+#if(!$attr.isInFk() && $attr.isString() && !$attr.isEnum())
+#set($temp = $stringCols.add($attr.var))
+#end
+#end
+#if($stringCols.size() > 0)
+    if query:
+        q = q.filter(or_(
+#foreach($col in $stringCols)
+            ${entity.model.type}.${col}.ilike(f"%{query}%"),
+#end
+        ))
+#end
+    return q.limit(max_results).all()
+
+
+def create(db: Session, obj_in: ${entity.model.type}Create) -> ${entity.model.type}:
+    obj = ${entity.model.type}(**obj_in.model_dump(exclude_unset=True))
+    db.add(obj)
+    db.commit()
+    db.refresh(obj)
+    return obj
+
+
+def update(db: Session, id: int, obj_in: ${entity.model.type}Update) -> Optional[${entity.model.type}]:
+    obj = get(db, id)
+    if not obj:
+        return None
+    for field, value in obj_in.model_dump(exclude_unset=True).items():
+        setattr(obj, field, value)
+    db.commit()
+    db.refresh(obj)
+    return obj
+
+
+def delete(db: Session, id: int) -> bool:
+    obj = get(db, id)
+    if not obj:
+        return False
+    db.delete(obj)
+    db.commit()
+    return True

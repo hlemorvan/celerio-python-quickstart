@@ -1,0 +1,9 @@
+from .author import AuthorRead, AuthorCreate, AuthorUpdate  # noqa: F401
+from .book import BookRead, BookCreate, BookUpdate  # noqa: F401
+from .passport import PassportRead, PassportCreate, PassportUpdate  # noqa: F401
+from .project import ProjectRead, ProjectCreate, ProjectUpdate  # noqa: F401
+from .role import RoleRead, RoleCreate, RoleUpdate  # noqa: F401
+from .useCase1 import UseCase1Read, UseCase1Create, UseCase1Update  # noqa: F401
+from .useCase2 import UseCase2Read, UseCase2Create, UseCase2Update  # noqa: F401
+from .useCase3 import UseCase3Read, UseCase3Create, UseCase3Update  # noqa: F401
+from .user import UserRead, UserCreate, UserUpdate  # noqa: F401

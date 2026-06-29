@@ -1,0 +1,153 @@
+= celerio-python-quickstart
+:toc: left
+:toclevels: 2
+:icons: font
+:source-highlighter: rouge
+
+NOTE: This project is a Python companion to https://github.com/hlemorvan/celerio-angular-quickstart[celerio-angular-quickstart].
+It uses the same https://github.com/hlemorvan/celerio[Celerio] code generator (Java/Maven engine) but generates a
+*Python* back-end instead of a Java one. The template pack `pack-python` produces a
+https://fastapi.tiangolo.com/[FastAPI] + https://docs.sqlalchemy.org/[SQLAlchemy] + https://docs.pydantic.dev/[Pydantic]
+CRUD application from a relational schema.
+
+== Stack
+
+[cols="1,1"]
+|===
+| Component | Version
+
+| Python | 3.10+
+| FastAPI | 0.115+
+| SQLAlchemy | 2.0+
+| Pydantic | 2.0+
+| Uvicorn | 0.30+
+| SQLite | (dev) / any SQLAlchemy-compatible DB
+| Celerio | 4.0.24-SNAPSHOT
+| Java (Celerio engine only) | 25
+|===
+
+== Project structure
+
+----
+celerio-python-quickstart/
+├── pack-python/                    # Velocity template pack → Python code
+│   ├── pom.xml
+│   ├── META-INF/celerio-pack.xml
+│   └── celerio/pack-python/
+│       ├── main.py.p.vm            # FastAPI entry point
+│       ├── database.py.p.vm        # SQLAlchemy engine + session
+│       ├── config.py.p.vm
+│       ├── security.py.p.vm
+│       ├── requirements.txt.p.vm
+│       ├── models/entity.py.e.vm   # SQLAlchemy model per entity
+│       ├── schemas/entity.py.e.vm  # Pydantic schemas per entity
+│       ├── repositories/entity.py.e.vm
+│       └── routers/entity.py.e.vm  # FastAPI router per entity
+├── quickstart-conf/
+│   ├── 01-create.sql               # H2 schema (same as Angular quickstart)
+│   └── celerio-maven-plugin.xml    # Celerio entity configuration
+└── quickstart/
+    ├── pom.xml                     # Maven pipeline (db / metadata / gen profiles)
+    └── app/                        # Generated Python application (do not edit)
+----
+
+== Prerequisites
+
+* https://github.com/hlemorvan/celerio[Celerio] installed (local Maven repository)
+* Java 25: `/home/herve/jdk-25.0.2+10`
+* Maven 3.9+
+* Python 3.10+ with `pip`
+
+== Quick start
+
+=== 1. Build the template pack
+
+[source,bash]
+----
+export JAVA_HOME=/home/herve/jdk-25.0.2+10
+mvn -f pack-python/pom.xml install
+----
+
+=== 2. Generate the Python application
+
+[source,bash]
+----
+mvn -f quickstart/pom.xml -Pdb,metadata,gen generate-sources
+----
+
+This runs three Maven profiles in sequence:
+
+* `db` — creates the H2 in-memory database from `01-create.sql`
+* `metadata` — extracts the schema into `metadata.xml`
+* `gen` — runs Celerio with `pack-python` to generate Python source files into `quickstart/app/`
+
+=== 3. Install Python dependencies
+
+[source,bash]
+----
+cd quickstart
+pip install -r app/requirements.txt
+----
+
+=== 4. Start the API server
+
+[source,bash]
+----
+cd quickstart
+uvicorn app.main:app --reload --port 8001
+----
+
+Open http://localhost:8001/docs for the Swagger UI.
+
+== Generated API
+
+Each entity gets six endpoints:
+
+[cols="1,2,3"]
+|===
+| Method | Path | Description
+
+| `GET` | `/{entities}/{id}` | Get by primary key
+| `POST` | `/{entities}/page` | Paginated list (`{"page":0,"size":20}`)
+| `POST` | `/{entities}/complete` | Text search (`{"query":"..."}`)
+| `POST` | `/{entities}` | Create
+| `PUT` | `/{entities}/{id}` | Update (partial)
+| `DELETE` | `/{entities}/{id}` | Delete
+|===
+
+Example with the `Author` entity:
+
+[source,bash]
+----
+# Create
+curl -X POST http://localhost:8001/authors \
+  -H "Content-Type: application/json" \
+  -d '{"firstName":"Victor","lastName":"Hugo","email":"victor@hugo.fr"}'
+
+# Paginate
+curl -X POST http://localhost:8001/authors/page \
+  -H "Content-Type: application/json" \
+  -d '{"page":0,"size":5}'
+
+# Search
+curl -X POST http://localhost:8001/authors/complete \
+  -H "Content-Type: application/json" \
+  -d '{"query":"hugo"}'
+----
+
+== How it works
+
+Celerio reads the database schema (`metadata.xml`) and applies Velocity templates from `pack-python`.
+For each entity (table), the `.e.vm` templates generate:
+
+* `app/models/<entity>.py` — SQLAlchemy declarative model with columns and relationships
+* `app/schemas/<entity>.py` — Pydantic `Create` / `Update` / `Read` schemas + `PageResponse`
+* `app/repositories/<entity>.py` — CRUD functions + text search
+* `app/routers/<entity>.py` — FastAPI `APIRouter` with six endpoints
+
+Project-level `.p.vm` templates generate `main.py`, `database.py`, `config.py`, `security.py`, and `requirements.txt` once (not overwritten on subsequent generations).
+
+== Related projects
+
+* https://github.com/hlemorvan/celerio[hlemorvan/celerio] — fork of the Celerio code generator (Spring Boot 4 / Java 25)
+* https://github.com/hlemorvan/celerio-angular-quickstart[hlemorvan/celerio-angular-quickstart] — Angular 18 + Spring Boot 4 quickstart

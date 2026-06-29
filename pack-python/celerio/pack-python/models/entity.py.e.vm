@@ -1,0 +1,38 @@
+$output.file("app/models/${entity.model.var}.py")##
+#macro(sa_type $attr)##
+#if($attr.isLocalDate())Date#{elseif}($attr.isInstant() || $attr.isLocalDateTime())DateTime#{elseif}($attr.isBoolean())Boolean#{elseif}($attr.isBlob())LargeBinary#{elseif}($attr.isNumeric() && $attr.type == "BigDecimal")Numeric(precision=18, scale=2)#{elseif}($attr.isNumeric() && $attr.type == "Long")BigInteger#{elseif}($attr.isNumeric())Integer#{else}String#end##
+#end##
+from __future__ import annotations
+from typing import Optional, List
+from datetime import date, datetime
+from sqlalchemy import (
+    BigInteger, Boolean, Column, Date, DateTime, ForeignKey,
+    Integer, LargeBinary, Numeric, String,
+)
+from sqlalchemy.orm import relationship
+
+from ..database import Base
+
+
+class ${entity.model.type}(Base):
+    __tablename__ = "$entity.model.var"
+
+#foreach($pk in $entity.primaryKey.attributes)
+    $pk.var = Column(#sa_type($pk), primary_key=True)
+#end
+#foreach($attr in $entity.nonCpkAttributes.list)
+#if(!$attr.isInFk() && !$attr.isSimplePk())
+    $attr.var = Column(#sa_type($attr), nullable=True)
+#end
+#end
+#foreach($rel in $entity.xToOne.list)
+#if(!$rel.fromAttribute.isSimplePk())
+    ${rel.fromAttribute.var} = Column(Integer, ForeignKey("${rel.toEntity.model.var}.${rel.toAttribute.var}"), nullable=True)
+    ${rel.fromAttribute.var}_rel = relationship("${rel.toEntity.model.type}", foreign_keys=[${rel.fromAttribute.var}])
+#else
+    ${rel.to.var} = relationship("${rel.toEntity.model.type}", foreign_keys="[${rel.toEntity.model.type}.${rel.toAttribute.var}]", uselist=False, overlaps="${rel.toAttribute.var}_rel")
+#end
+#end
+
+    def __repr__(self) -> str:
+        return f"<${entity.model.type} id={self.${entity.primaryKey.attributes.get(0).var}!r}>"

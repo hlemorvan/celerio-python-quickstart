@@ -1,0 +1,48 @@
+$output.file("app/schemas/${entity.model.var}.py")##
+#macro(py_type $attr)##
+#if($attr.isLocalDate())date#{elseif}($attr.isInstant() || $attr.isLocalDateTime())datetime#{elseif}($attr.isBoolean())bool#{elseif}($attr.isBlob())bytes#{elseif}($attr.isNumeric() && $attr.type == "BigDecimal")float#{elseif}($attr.isNumeric())int#{else}str#end##
+#end##
+from __future__ import annotations
+from typing import Optional, List, Generic, TypeVar
+from datetime import date, datetime
+from pydantic import BaseModel, ConfigDict
+
+T = TypeVar("T")
+
+
+class PageResponse(BaseModel, Generic[T]):
+    content: List[T]
+    total_elements: int
+    total_pages: int
+
+
+class PageRequest(BaseModel):
+    page: int = 0
+    size: int = 20
+
+
+class ${entity.model.type}Base(BaseModel):
+#foreach($attr in $entity.nonCpkAttributes.list)
+#if(!$attr.isInFk() && !$attr.isSimplePk())
+    $attr.var: Optional[#py_type($attr)] = None
+#end
+#end
+#foreach($rel in $entity.xToOne.list)
+    ${rel.fromAttribute.var}: Optional[int] = None
+#end
+
+
+class ${entity.model.type}Create(${entity.model.type}Base):
+    pass
+
+
+class ${entity.model.type}Update(${entity.model.type}Base):
+    pass
+
+
+class ${entity.model.type}Read(${entity.model.type}Base):
+    model_config = ConfigDict(from_attributes=True)
+
+#foreach($pk in $entity.primaryKey.attributes)
+    $pk.var: Optional[#py_type($pk)] = None
+#end

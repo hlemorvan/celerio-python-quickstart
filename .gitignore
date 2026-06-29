@@ -1,0 +1,25 @@
+# Maven
+target/
+
+# H2 database files
+*.h2.db
+*.trace.db
+
+# SQLite dev database
+quickstart/app.db
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# IDE
+.idea/
+.vscode/
+
+# Celerio metadata
+quickstart/src/main/metadata/metadata.xml
+
+# Generated code (tracked separately if desired)
+# quickstart/app/  ← we DO track the generated app for demo purposes

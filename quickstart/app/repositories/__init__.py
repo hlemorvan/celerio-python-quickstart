@@ -1,0 +1,9 @@
+from . import author  # noqa: F401
+from . import book  # noqa: F401
+from . import passport  # noqa: F401
+from . import project  # noqa: F401
+from . import role  # noqa: F401
+from . import useCase1  # noqa: F401
+from . import useCase2  # noqa: F401
+from . import useCase3  # noqa: F401
+from . import user  # noqa: F401

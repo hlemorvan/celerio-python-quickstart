@@ -1,0 +1,4 @@
+$output.file("app/models/__init__.py")##
+#foreach($entity in $project.withoutManyToManyJoinEntities.list)
+from .${entity.model.var} import ${entity.model.type}  # noqa: F401
+#end

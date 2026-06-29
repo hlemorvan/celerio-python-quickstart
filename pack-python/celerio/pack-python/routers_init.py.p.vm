@@ -1,0 +1,4 @@
+$output.file("app/routers/__init__.py")##
+#foreach($entity in $project.withoutManyToManyJoinEntities.list)
+from . import ${entity.model.var}  # noqa: F401
+#end
